@@ -148,9 +148,18 @@ allure serve allure-results
 
 触发方式：push 到 `main`、每日 UTC 00:00（北京时间 08:00）定时运行、在 Actions 页面手动触发。
 
+## 性能基线测试
+
+`performance/load_test.py` 是 Python 并发基准脚本（不是 JMeter），对 `GET /api/bookmarks/` 采集延迟、吞吐量和错误率。
+
+- 单线程 100 次请求：100% 成功，平均 16.89 ms，P95 32.01 ms；
+- 4–50 并发：出现 3%–9.5% 的连接级 `RemoteDisconnected` 错误；
+- 经对照实验排除 Token、keep-alive 复用、IPv6 和接口逻辑；失败请求未出现在 uWSGI 应用日志中（到达应用的请求全部 200、4–12 ms），初步定位在本地 Docker Desktop 端口转发/uWSGI 接入层；
+- 因此不把带错误的并发结果当作容量结论，完整数据和分析见 [performance/README.md](performance/README.md)。
+
 ## 已知限制
 
 - 只测 REST API，不覆盖页面 UI、移动端、浏览器插件。
 - 测试依赖本地运行的 linkding 实例和有效 Token；暂未并行执行。
 - 测试数据以单用户为主，未覆盖多用户共享/权限隔离。
-- 性能压测是单独的补充项，未包含在本套功能用例中。
+- 性能基线是单独的补充项，未包含在本套功能用例中；并发数据受本地 Docker Desktop 网络层影响，未作为容量结论。

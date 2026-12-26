@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-26 14:07:54",
+  "target": "http://localhost:9090/api/bookmarks/",
+  "concurrency": 10,
+  "requests_per_worker": 20,
+  "total_requests": 200,
+  "success": 182,
+  "errors": 18,
+  "error_rate_percent": 9.0,
+  "elapsed_seconds": 0.48,
+  "throughput_rps": 416.74,
+  "avg_ms": 20.02,
+  "p50_ms": 21.29,
+  "p95_ms": 30.68,
+  "p99_ms": 41.29,
+  "min_ms": 0.74,
+  "max_ms": 44.78,
+  "error_breakdown": {
+    "None | ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))": 17,
+    "None | ConnectionError: ('Connection aborted.', ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None))": 1
+  }
+}

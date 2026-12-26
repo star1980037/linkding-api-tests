@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-26 14:06:54",
+  "target": "http://localhost:9090/api/bookmarks/",
+  "concurrency": 50,
+  "requests_per_worker": 20,
+  "total_requests": 1000,
+  "success": 957,
+  "errors": 43,
+  "error_rate_percent": 4.3,
+  "elapsed_seconds": 2.35,
+  "throughput_rps": 425.5,
+  "avg_ms": 111.09,
+  "p50_ms": 109.67,
+  "p95_ms": 191.06,
+  "p99_ms": 201.7,
+  "min_ms": 0.75,
+  "max_ms": 550.84
+}

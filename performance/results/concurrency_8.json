@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-26 14:16:05",
+  "target": "http://127.0.0.1:9090/api/bookmarks/",
+  "connection_mode": "keep-alive",
+  "concurrency": 8,
+  "requests_per_worker": 25,
+  "total_requests": 200,
+  "success": 189,
+  "errors": 11,
+  "error_rate_percent": 5.5,
+  "elapsed_seconds": 0.457,
+  "throughput_rps": 437.96,
+  "avg_ms": 15.64,
+  "p50_ms": 15.64,
+  "p95_ms": 24.18,
+  "p99_ms": 34.65,
+  "min_ms": 0.78,
+  "max_ms": 38.05,
+  "error_breakdown": {
+    "None | ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))": 11
+  }
+}
