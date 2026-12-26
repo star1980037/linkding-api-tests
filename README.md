@@ -1,5 +1,7 @@
 # linkding REST API 自动化测试
 
+[![API Tests](https://github.com/star1980037/linkding-api-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/star1980037/linkding-api-tests/actions/workflows/tests.yml)
+
 基于 **Python + pytest + requests + Allure**，对开源书签管理项目 [linkding](https://github.com/sissbruecker/linkding) 的 REST API 进行的接口自动化测试实践。
 
 - 被测版本：linkding **v1.47.0**（SQLite，Docker 部署）
@@ -7,6 +9,7 @@
 - 接口覆盖：**23 个接口操作**，覆盖 bookmarks / tags / bundles / assets 4 类资源
 - 测试报告：Allure（allure-pytest 2.16.2 + Allure 2.46.2）
 - 数据层校验：接口响应断言 + SQLite 数据库断言
+- 持续集成：GitHub Actions（push 自动运行 + 每日定时运行 + 手动触发）
 
 ## 项目背景
 
@@ -133,6 +136,17 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
 $env:Path = "$env:JAVA_HOME\bin;C:\Users\lixin\Desktop\tools\allure-2.46.2\bin;$env:Path"
 allure serve allure-results
 ```
+
+## 持续集成
+
+工作流文件：`.github/workflows/tests.yml`。在 GitHub 托管的 `ubuntu-latest` 上：
+
+1. 用 Docker 启动 linkding 并等待健康检查通过；
+2. 在容器内通过 Django shell 创建一个 CI 专用的 API Token（仅存在于本次运行）；
+3. 安装 `requirements.txt` 依赖并执行 `pytest -v --alluredir=allure-results`；
+4. 把 Allure 原始结果作为 artifact 上传。
+
+触发方式：push 到 `main`、每日 UTC 00:00（北京时间 08:00）定时运行、在 Actions 页面手动触发。
 
 ## 已知限制
 
